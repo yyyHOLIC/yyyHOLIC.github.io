@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电控组青春修炼手册 · GOW 战队</title>
+<style>
+:root{--bg:#fff;--fg:#1d2129;--muted:#6b7280;--line:#e5e7eb;--card:#f7f8fa;--accent:#2f6fed}
+@media (prefers-color-scheme:dark){:root{--bg:#16181d;--fg:#e6e8eb;--muted:#9aa2ad;--line:#2a2e36;--card:#1e2229;--accent:#6a9bff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.brand{font-weight:700;color:var(--fg);letter-spacing:.5px}
+.back{font-size:14px;color:var(--muted)}
+.wrap{max-width:880px;margin:0 auto;padding:32px 24px 80px}
+.doc h1{font-size:28px;margin:8px 0 24px;line-height:1.35}
+.doc h2{font-size:22px;margin:40px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.doc h3{font-size:18px;margin:28px 0 10px}
+.doc h4{font-size:16px;margin:22px 0 8px}
+.doc p{margin:14px 0}
+.doc img{max-width:100%;height:auto;border-radius:8px;display:block;margin:18px auto;border:1px solid var(--line)}
+.doc blockquote{margin:18px 0;padding:12px 16px;background:var(--card);border-left:3px solid var(--accent);border-radius:6px;color:var(--fg)}
+.doc blockquote p{margin:6px 0}
+.doc code{background:var(--card);padding:2px 6px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+.doc pre{background:var(--card);padding:16px;border-radius:8px;overflow:auto;border:1px solid var(--line)}
+.doc pre code{background:none;padding:0;font-size:.9em}
+.doc table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14px;display:block;overflow-x:auto}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+.doc th{background:var(--card);font-weight:600;white-space:nowrap}
+.doc ul,.doc ol{padding-left:24px}
+.doc li{margin:6px 0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 28px;font-size:14px}
+.toc ul{margin:0;padding-left:18px}
+.toc>ul{padding-left:0;list-style:none}
+.toc li{margin:4px 0}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px;border-top:1px solid var(--line)}
+</style>
+<style>.visits{margin-top:8px;font-size:13px;color:var(--muted)}.visits .sep{margin:0 8px;opacity:.5}</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">GOW 战队</a>
+  <a class="back" href="../index.html">← 返回主页</a>
+</header>
+<main class="wrap">
+  <article class="doc">
+    <h1 id="ec">嵌入式实验室 | 电控组青春修炼手册</h1>
+<div class="toc">
+<ul>
+<li><a href="#intro">写在前面</a></li>
+<li><a href="#c1">一. 认识 STM32 与最小系统板</a></li>
+<li><a href="#c2">二. GPIO、中断与 NVIC</a></li>
+<li><a href="#c3">三. 时钟</a></li>
+<li><a href="#c4">四. UART 串口</a></li>
+<li><a href="#c5">五. I2C</a></li>
+<li><a href="#c6">六. SPI 总线</a></li>
+<li><a href="#c7">七. DMA</a></li>
+<li><a href="#c8">八. 定时器</a></li>
+<li><a href="#c10">十. Flash、RTC 与 IWDG</a></li>
+<li><a href="#end">写在最后</a></li>
+</ul>
+</div>
+
+<h2 id="intro">写在前面</h2>
+<p>电控组最大的特点，是软硬件紧密结合、<strong>理论与现场强相关</strong>。我们写的每一行代码，最终都要在真实的主控、传感器、执行器和设备上接受检验。电控系统容错率低，一个接线错误、一个参数遗漏、一个时序问题，都可能导致设备不动作甚至损坏器件。所以，电控组不能只停留在“看懂”，实操不是理论教学的附属环节，而是电控能力形成的主战场。希望大家能认识到电控组的<strong>特点</strong>与<strong>挑战</strong>及需要养成的<strong>基本思维</strong>。</p>
+<blockquote><p>延伸阅读：《为什么每个嵌入式新手都要从 STM32 开始》</p></blockquote>
+
+<h2 id="c1">一. 认识 STM32 与最小系统板（简单了解）</h2>
+<p>传感器把世界变成电信号，单片机把电信号变成判断，电机再把判断变回动作。STM32 就站在这个循环的正中间，是机器人的“小脑和脊髓”。</p>
+
+<h3 id="c1-1">1.1 它到底是什么</h3>
+<p>STM32 不是“一块芯片”，而是一整个家族。以 F103C8T6 为例，它内部大致有：</p>
+<ul>
+<li>一个 <strong>ARM Cortex-M3 内核</strong>，最高 72MHz；</li>
+<li><strong>64KB Flash</strong>：存程序，掉电不丢；</li>
+<li><strong>20KB SRAM</strong>：存变量、栈、堆，掉电丢失；</li>
+<li>一堆<strong>外设</strong>：GPIO、USART、I2C、SPI、定时器、ADC、DMA、Flash 控制器、RTC、看门狗……</li>
+<li>各种<strong>总线</strong>把内核和外设连起来（AHB、APB1、APB2）。</li>
+</ul>
+
+<h3 id="c1-2">1.2 什么是最小系统</h3>
+<p>“最小系统”指<strong>让芯片能正常跑起来所必需的最小电路</strong>。它通常包含五部分：</p>
+<h4>电源：5V 稳成 3.3V，并滤波</h4>
+<h4>晶振：提供精准的外部时钟</h4>
+<h4>复位：上电复位、按键复位</h4>
+<h4>启动选择：决定从哪块存储启动</h4>
+<h4>SWD 调试接口：下载和在线调试</h4>
+
+<h3 id="c1-3">1.3 常用外设地图</h3>
+<table>
+<tr><th>外设</th><th>典型用途</th><th>关键能力</th></tr>
+<tr><td>GPIO</td><td>LED、按键、继电器、方向控制</td><td>读/写高低电平</td></tr>
+<tr><td>USART</td><td>上位机通信、遥控、蓝牙/WiFi 模块</td><td>异步串行通信</td></tr>
+<tr><td>I2C</td><td>IMU、OLED、EEPROM、电量计</td><td>两线、多设备、寄存器读写</td></tr>
+<tr><td>SPI</td><td>外部 Flash、LCD、磁编码器、无线模块</td><td>四线、高速、全双工</td></tr>
+<tr><td>TIM</td><td>PWM 电机/舵机、输入捕获、编码器、定时中断</td><td>精确计时和波形</td></tr>
+<tr><td>ADC</td><td>电池电压、灰度传感器、电流采样</td><td>模拟量转数字量</td></tr>
+<tr><td>DMA</td><td>串口/ADC/SPI 大批量数据搬运</td><td>不占 CPU 搬数据</td></tr>
+<tr><td>Flash</td><td>保存 PID 参数、校准值</td><td>掉电不丢</td></tr>
+<tr><td>RTC</td><td>时间戳、低功耗唤醒</td><td>独立计时</td></tr>
+<tr><td>IWDG</td><td>看门狗，程序跑飞后自动复位</td><td>最后一道保险</td></tr>
+</table>
+
+<h2 id="c2">二. GPIO、中断与 NVIC</h2>
+
+<h3 id="c2-1">2.1 输入模式</h3>
+<ul>
+<li>浮空输入</li>
+<li>上拉输入</li>
+<li>下拉输入</li>
+<li>模拟输入（通常用于 ADC 采样）</li>
+</ul>
+<img src="assets/ec-01.jpg" alt="GPIO 输入模式：上拉、下拉与浮空输入的电路示意" loading="lazy">
+<p>下拉电阻悬空默认高电压；上拉电阻悬空默认低电压。</p>
+
+<h3 id="c2-2">2.2 输出模式（重点）</h3>
+<ol>
+<li><strong>推挽输出：</strong>上管、下管都能主动导通，高电平和低电平都由芯片主动输出。</li>
+<li><strong>开漏输出：</strong>只有下管，只能主动拉低；靠外部电阻拉高。</li>
+</ol>
+<table>
+<tr><th></th><th>推挽输出</th><th>开漏输出</th></tr>
+<tr><td>高电平</td><td>P-MOS 导通</td><td>P-MOS 截止，靠外部上拉</td></tr>
+<tr><td>低电平</td><td>N-MOS 导通</td><td>N-MOS 导通</td></tr>
+<tr><td>优点</td><td>可主动驱动双向电平</td><td>电平转换灵活，抗短路</td></tr>
+<tr><td>缺点</td><td>不能线与，不能并联；电平被 VDD 限制</td><td>高电平驱动弱</td></tr>
+<tr><td>典型用途</td><td>LED、PWM、时钟、UART_TX、SPI</td><td>I2C、中断</td></tr>
+</table>
+<img src="assets/ec-02.png" alt="推挽输出与开漏输出的工作原理对比" loading="lazy">
+
+<h3 id="c2-3">2.3 复用与重映射</h3>
+<p>IO 复用：同一个 IO 引脚具备多个不同的功能，由其它模块托管。</p>
+<p>重映射：把外设引脚搬到另一组引脚。</p>
+
+<h3 id="c2-4">2.4 中断与 NVIC</h3>
+<p><strong>什么是中断：</strong></p>
+<p>CPU 正在执行当前程序（主程序或低优先级中断）时，被内部或外部事件“打断”，转去执行一段专门处理该事件的代码，处理完再回到原来被打断的地方继续执行。</p>
+<p><strong>中断的优点：</strong></p>
+<ul>
+<li>事件来了才处理，CPU 不用一直等；</li>
+<li>响应快；</li>
+<li>适合按键、串口、ADC、外部信号等异步事件。</li>
+</ul>
+<p><strong>什么是 NVIC</strong>（Nested Vectored Interrupt Controller）：</p>
+<p>负责管理单片机内部的中断，例如中断、嵌套、控制器。</p>
+<img src="assets/ec-03.jpg" alt="NVIC 中断处理流程：中断请求、仲裁、向量表与 ISR" loading="lazy">
+<p><strong>中断的过程：</strong></p>
+<table>
+<tr><th></th><th>谁在做</th><th>过程</th></tr>
+<tr><td>中断请求</td><td>外设</td><td>置标志位</td></tr>
+<tr><td>挂起</td><td>NVIC</td><td>等待仲裁</td></tr>
+<tr><td>响应</td><td>内核硬件</td><td>压栈</td></tr>
+<tr><td>处理</td><td>代码</td><td>执行 ISR，结束时清除标志位</td></tr>
+<tr><td>返回</td><td>内核硬件</td><td>出栈恢复现场</td></tr>
+</table>
+<p><strong>中断优先级（NVIC 仲裁）：</strong></p>
+<p>（1）中断排队：优先数值越小，优先级越高，排队越靠前；优先级相同时，遵循先来后到的原则。</p>
+<p>（2）仲裁：多个中断同时挂起时，依次比较，抢占优先级 &gt; 子优先级 &gt; 中断号 IRQn。</p>
+<p>（3）中断嵌套：一个中断嵌套着另一个中断，直接打断原中断（只有新中断抢占优先级更高才能打断 ISR 进行嵌套）。</p>
+
+<h2 id="c3">三. 时钟</h2>
+
+<h3 id="c3-1">3.1 为什么时钟重要</h3>
+<p>单片机内部所有动作都按节拍进行：CPU 取指令、串口移位、ADC 转换、定时器计数，全都依赖时钟。</p>
+<p><strong>时钟不对，一切都不对</strong>（也就是说只要你改变时钟主频，全部的外设参数都要重算）。</p>
+
+<h3 id="c3-2">3.2 五个时钟源</h3>
+<p>四个振荡源 + 一个倍频器。</p>
+<ul>
+<li>HSI / HSE / LSI / LSE 是振荡源，能自己产生频率；</li>
+<li>PLL 是倍频器，自己不产生频率（在 F103 中，输入必须来自 HSI 或 HSE）。</li>
+</ul>
+<table>
+<tr><th>时钟源</th><th>频率</th><th>典型用途</th></tr>
+<tr><td>HSI（高速内部时钟）</td><td>8MHz（高速）</td><td>上电默认时钟</td></tr>
+<tr><td>HSE（高速外部时钟）</td><td>4~16MHz（高速）</td><td>系统主时钟，PLL 输入</td></tr>
+<tr><td>LSI（低速内部时钟）</td><td>约 40kHz（低速）</td><td>独立看门狗</td></tr>
+<tr><td>LSE（低速外部时钟）</td><td>32.768kHz</td><td>RTC 精确走时</td></tr>
+<tr><td>PLL</td><td>可配置</td><td>倍频产生 SYSCLK</td></tr>
+</table>
+
+<h3 id="c3-3">3.3 时钟树</h3>
+<img src="assets/ec-04.jpg" alt="STM32 时钟树：HSI/HSE 经 PLL 倍频产生 SYSCLK，再分配到 AHB/APB1/APB2" loading="lazy">
+
+<h2 id="c4">四. UART 串口</h2>
+<p>UART 是异步通信，没有时钟线，双方靠约定的波特率采样。</p>
+
+<h3 id="c4-1">4.1 帧格式与波特率</h3>
+<ul>
+<li>帧格式：空闲位、起始位、数据位、<strong>校验位</strong>、停止位。初学者统一使用 8IN1：8 位数据位，无校验位，1 位停止位。</li>
+<li>波特率：每秒钟传输位的数量。eg：9600 波特率——每秒传输 9600 个位——1 位 = 1/9600 秒 ≈ 0.1 毫秒。</li>
+</ul>
+
+<h3 id="c4-2">4.2 TTL UART</h3>
+<p>我们初期接触的是 TTL UART，用于模块短距离通信。此外还有 RS485 也是串口通信，优点是多机通信。</p>
+<img src="assets/ec-05.jpg" alt="UART 交叉接线：单片机 TX 接对端 RX，RX 接对端 TX" loading="lazy">
+<p>Tx：数据发送引脚，负责向外发送数据。</p>
+<p>Rx：数据接收引脚，负责从对侧接收数据。</p>
+<p>（一定要注意这个常见的接线错误：TX 接 TX，RX 接 RX。）</p>
+
+<h3 id="c4-3">4.3 三种收发方式</h3>
+<table>
+<tr><th>方式</th><th>特点</th><th>适用</th></tr>
+<tr><td>阻塞</td><td>收发期间 CPU 等待，超时返回</td><td>日常调试，少量数据</td></tr>
+<tr><td>中断</td><td>每收发一个字节进一次中断</td><td>不定长收包，低频数据</td></tr>
+<tr><td>DMA</td><td>DMA 批量搬运，CPU 完成时才处理</td><td>高速，大量数据</td></tr>
+</table>
+
+<h2 id="c5">五. I2C</h2>
+
+<h3 id="c5-1">5.1 物理层</h3>
+<ul>
+<li>SCL：时钟线，主机产生。</li>
+<li>SDA：数据线，双向。</li>
+</ul>
+<p>（两根线都是开漏输出，必须接外部上拉电阻。）</p>
+<img src="assets/ec-06.jpg" alt="I2C 总线：主机 SCL/SDA 经 4.7k 上拉电阻连接多个从机" loading="lazy">
+
+<h3 id="c5-2">5.2 时序：起始位—寻址—数据传输—停止位</h3>
+<ul>
+<li>起始位：SCL 为高时，SDA 由高变低；</li>
+<li>寻址：主机发送 7 位地址 + 1 位读写位，0 表示写，1 表示读；</li>
+<li>Ack / NAK（Acknowledge / Not Acknowledge）：接收方拉低 SDA 表示 ACK，放手表示 NAK；</li>
+<li>数据；</li>
+<li>停止位：SCL 为高时，SDA 由低变高；</li>
+<li>重复起始位。</li>
+</ul>
+
+<h2 id="c6">六. SPI 总线</h2>
+
+<h3 id="c6-1">6.1 四根线</h3>
+<p><strong>高速、全双工的四线总线。</strong></p>
+<table>
+<tr><th>信号</th><th>作用</th></tr>
+<tr><td>SCK</td><td>时钟，主机产生</td></tr>
+<tr><td>MOSI</td><td>主机发送，从机接收</td></tr>
+<tr><td>MISO</td><td>从机发送，主机接收</td></tr>
+<tr><td>NSS</td><td>片选，低电平有效</td></tr>
+</table>
+<p>应用：外部 Flash，LCD/OLED（SPI 屏刷新更快），无线模块。</p>
+
+<h3 id="c6-2">6.2 与 UART、I2C 的对比</h3>
+<table>
+<tr><th></th><th>UART</th><th>I2C</th><th>SPI</th></tr>
+<tr><td>线数</td><td>2</td><td>2</td><td>4</td></tr>
+<tr><td>地址</td><td>无</td><td>有</td><td>无，片选</td></tr>
+<tr><td>双工</td><td>全双工</td><td>半双工</td><td>全双工</td></tr>
+<tr><td>速率</td><td>低，中</td><td>中</td><td>高</td></tr>
+<tr><td>多设备</td><td>点对点</td><td>总线，多设备</td><td>多从机</td></tr>
+</table>
+
+<h2 id="c7">七. DMA</h2>
+<p>（内容整理中）</p>
+
+<h2 id="c8">八. 定时器</h2>
+<p>不管功能多复杂，定时器的核心始终是一个计数器（CNT），它在时钟驱动下不断累加或递减，到达某个“终点”后归零（或反向），并可以在这个“到达终点”的时刻产生事件或中断。</p>
+<p>把这个过程拆成三个关键寄存器，就是定时器的时基单元：</p>
+
+<h3 id="c8-1">1. 时基单元：PSC、CNT、ARR、RCR</h3>
+<table>
+<tr><th>寄存器</th><th>作用</th></tr>
+<tr><td>PSC（预分频器）</td><td>把定时器的输入时钟再分频</td></tr>
+<tr><td>CNT（计数器）</td><td>当前计数值</td></tr>
+<tr><td>ARR（自动重装载寄存器）</td><td>自动重装值，计数上限</td></tr>
+<tr><td>RCR（重复计数器寄存器）</td><td>重复计数，溢出几次才产生更新</td></tr>
+</table>
+
+<h3 id="c8-2">2. PWM：用占空比控制功率</h3>
+
+<h2 id="c10">十. Flash、RTC 与 IWDG</h2>
+<p>（内容整理中）</p>
+<p>（部分图片来源于 B 站 铁头山羊 keysking）</p>
+
+<h2 id="end">写在最后</h2>
+<blockquote><p><strong><em>当你未来翻手册、查文献、焦头烂额地解决一个大家从来没有遇到的 BUG 的时候，想放弃的时候，不要忘了最开始点亮呼吸灯的喜悦。</em></strong></p></blockquote>
+  </article>
+</main>
+<footer class="foot">山西农大 GOW 战队 · 知识文档
+<div class="visits" data-key="ec">本站访问 <span id="pv-site">–</span> 次 · 本页阅读 <span id="pv-page">–</span> 次</div>
+</footer>
+<script>
+(function(){
+  var box=document.querySelector('.visits'); if(!box) return;
+  var ns='yyyholic-gow/', key=box.getAttribute('data-key'), base='https://abacus.jasoncameron.dev/hit/'+ns;
+  function set(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
+  function hit(k,id){ fetch(base+k,{mode:'cors'}).then(function(r){return r.json()})
+      .then(function(d){ set(id,d.value); }).catch(function(){ set(id,'暂无'); }); }
+  hit('site','pv-site'); if(key) hit(key,'pv-page');
+})();
+</script>
+</body>
+</html>
