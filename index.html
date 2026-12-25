@@ -3,46 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071938">
   <title>山西农业大学嵌入式实验室开源</title>
-  <link rel="stylesheet" href="assets/shelf.css">
+  <link rel="preload" href="assets/night.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/night.css">
+  <script defer src="assets/art.js"></script>
 </head>
 <body>
 <main>
-  <h1>山西农业大学嵌入式实验室开源</h1>
-  <nav aria-label="文章书架">
-    <section>
-      <h2>嵌入式基础</h2>
-      <div class="books">
-        <a href="docs/cpp.html">C++重点</a>
-        <a href="docs/linux.html">Linux扫盲</a>
-      </div>
-    </section>
-    <section>
-      <h2>硬件</h2>
-      <div class="books">
-        <a href="docs/hw.html">硬件的学习笔记</a>
-      </div>
-    </section>
-    <section>
-      <h2>电控</h2>
-      <div class="books">
-        <a href="docs/ec.html">嵌入式实验室 | 电控组青春修炼手册</a>
-      </div>
-    </section>
-    <section>
-      <h2>视觉</h2>
-      <div class="books">
-        <a href="docs/yolo.html">YOLO入门指南</a>
-      </div>
-    </section>
-    <section>
-      <h2>运控</h2>
-      <div class="books">
-        <a href="docs/dog.html">机器狗算法扫盲</a>
-        <a href="docs/rl.html">强化学习数学基础</a>
-      </div>
-    </section>
-  </nav>
+  <section id="control" class="branch" aria-labelledby="control-name" tabindex="-1">
+    <a class="return" href="#sky">← 返回星空</a>
+    <div class="map">
+      <h2 id="control-name">电控</h2>
+      <ul>
+        <li><a href="docs/ec.html"><small>单片机开发</small>
+          <span>嵌入式实验室 | 电控组青春修炼手册</span></a></li>
+        <li><a href="docs/cpp.html"><small>编程基础</small>
+          <span>C++重点</span></a></li>
+        <li><a href="docs/linux.html"><small>开发环境</small>
+          <span>Linux扫盲</span></a></li>
+        <li class="more">未完待续</li>
+      </ul>
+    </div>
+  </section>
+  <section id="mechanics" class="branch" aria-labelledby="mechanics-name" tabindex="-1">
+    <a class="return" href="#sky">← 返回星空</a>
+    <div class="map">
+      <h2 id="mechanics-name">机械</h2>
+      <ul>
+        <li><a href="docs/dog.html#00"><small>关节结构</small>
+          <span>关节电机</span></a></li>
+        <li><a href="docs/dog.html#02"><small>机械传动</small>
+          <span>减速器</span></a></li>
+        <li><a href="docs/dog.html#10"><small>机器人运动学</small>
+          <span>运动学正逆解</span></a></li>
+        <li class="more">未完待续</li>
+      </ul>
+    </div>
+  </section>
+  <section id="hardware" class="branch" aria-labelledby="hardware-name" tabindex="-1">
+    <a class="return" href="#sky">← 返回星空</a>
+    <div class="map">
+      <h2 id="hardware-name">硬件</h2>
+      <ul>
+        <li><a href="docs/hw.html"><small>电子元器件</small>
+          <span>硬件的学习笔记</span></a></li>
+        <li><a href="docs/hw.html#s510"><small>功率器件</small>
+          <span>MOS 管</span></a></li>
+        <li><a href="docs/hw.html#s583"><small>模拟电路</small>
+          <span>运算放大器</span></a></li>
+        <li class="more">未完待续</li>
+      </ul>
+    </div>
+  </section>
+  <section id="algorithm" class="branch" aria-labelledby="algorithm-name" tabindex="-1">
+    <a class="return" href="#sky">← 返回星空</a>
+    <div class="map">
+      <h2 id="algorithm-name">算法</h2>
+      <ul>
+        <li><a href="docs/yolo.html"><small>计算机视觉</small>
+          <span>YOLO入门指南</span></a></li>
+        <li><a href="docs/dog.html"><small>运动控制</small>
+          <span>机器狗算法扫盲</span></a></li>
+        <li><a href="docs/rl.html"><small>强化学习</small>
+          <span>强化学习数学基础</span></a></li>
+        <li class="more">未完待续</li>
+      </ul>
+    </div>
+  </section>
+  <div id="sky" tabindex="-1">
+    <h1><span>山西农业大学</span>嵌入式实验室开源</h1>
+    <nav aria-label="选择星空中的分组">
+      <a href="#control" class="star control"><span>电控</span></a>
+      <a href="#mechanics" class="star mechanics"><span>机械</span></a>
+      <a href="#hardware" class="star hardware"><span>硬件</span></a>
+      <a href="#algorithm" class="star algorithm"><span>算法</span></a>
+    </nav>
+  </div>
 </main>
 </body>
 </html>
