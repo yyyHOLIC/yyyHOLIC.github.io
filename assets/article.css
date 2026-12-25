@@ -1,0 +1,48 @@
+:root {
+  color: #202020;
+  background: #fff;
+  font: 17px/1.85 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  overflow-wrap: anywhere;
+  --line: #dfdfd8;
+  --shade: #f1f1eb;
+}
+body { margin: 0 }
+main { width: min(44rem, 90%); margin: clamp(1.5rem, 6vw, 4rem) auto 3rem }
+a { color: #292929; text-underline-offset: .22em }
+.back, footer a { font-size: .88rem; color: #585950; text-decoration: none }
+a:hover, summary:hover { color: #000; text-decoration: underline }
+h1, h2, h3, h4 { line-height: 1.5; margin: 2em 0 .65em; scroll-margin-top: 1em }
+h1 { font-size: 2rem; margin: .85em 0 .5em }
+h2 { font-size: 1.48rem; border-bottom: 1px solid var(--line); padding-bottom: .25em }
+h3 { font-size: 1.2rem }
+h4 { font-size: 1.05rem }
+p { margin: 1em 0 }
+ul, ol { padding-left: 1.6em }
+li { margin: .25em 0 }
+details { font-size: .9rem; margin: 0 0 2rem; color: #606057 }
+summary { width: fit-content; cursor: pointer }
+details a { color: inherit }
+img { display: block; max-width: 100%; margin: 1.5em auto; height: auto }
+blockquote { border-left: 3px solid #c6c6bc; margin: 1.35em 0; padding-left: 1em; color: #52544b }
+pre, code { background: var(--shade); font-family: ui-monospace, Consolas, monospace }
+code { font-size: .9em; padding: .14em .3em; border-radius: 3px }
+pre { padding: 1em; line-height: 1.65; overflow: auto }
+pre code { padding: 0 }
+table { border-collapse: collapse; display: block; overflow-x: auto; font-size: .9em }
+th, td { border: 1px solid var(--line); padding: .4em .8em; text-align: left }
+th { background: var(--shade) }
+.math { max-width: 100%; overflow-x: auto; overflow-y: hidden; overflow-wrap: normal }
+.math.inline { display: inline-block; vertical-align: middle }
+.math.display { display: block }
+.math .katex { font-size: 1.08em }
+footer { border-top: 1px solid var(--line); margin-top: 4rem; padding-top: 1rem; display: flex; justify-content: space-between }
+@media (max-width: 600px) {
+  :root { font-size: 16px }
+  h1 { font-size: 1.75rem }
+  h2 { font-size: 1.32rem }
+}
+@media print {
+  .back, details, footer { display: none }
+  pre { white-space: pre-wrap }
+}
+.math-display { overflow-x: auto; text-align: center }

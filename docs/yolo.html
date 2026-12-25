@@ -8,51 +8,17 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
-<style>
-:root{--bg:#fff;--fg:#1d2129;--muted:#6b7280;--line:#e5e7eb;--card:#f7f8fa;--accent:#2f6fed}
-@media (prefers-color-scheme:dark){:root{--bg:#16181d;--fg:#e6e8eb;--muted:#9aa2ad;--line:#2a2e36;--card:#1e2229;--accent:#6a9bff}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.topbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-.brand{font-weight:700;color:var(--fg);letter-spacing:.5px}
-.back{font-size:14px;color:var(--muted)}
-.wrap{max-width:880px;margin:0 auto;padding:32px 24px 80px}
-.doc h1{font-size:28px;margin:8px 0 24px;line-height:1.35}
-.doc h2{font-size:22px;margin:40px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.doc h3{font-size:18px;margin:28px 0 10px}
-.doc p{margin:14px 0}
-.doc img{max-width:100%;height:auto;border-radius:8px;display:block;margin:18px auto;border:1px solid var(--line)}
-.doc blockquote{margin:18px 0;padding:12px 16px;background:var(--card);border-left:3px solid var(--accent);border-radius:6px;color:var(--fg)}
-.doc blockquote p{margin:6px 0}
-.doc code{background:var(--card);padding:2px 6px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
-.doc pre{background:var(--card);padding:16px;border-radius:8px;overflow:auto;border:1px solid var(--line)}
-.doc pre code{background:none;padding:0;font-size:.9em}
-.doc table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14px;display:block;overflow-x:auto}
-.doc th,.doc td{border:1px solid var(--line);padding:8px 12px;text-align:left}
-.doc th{background:var(--card);font-weight:600;white-space:nowrap}
-.doc ul,.doc ol{padding-left:24px}
-.doc li{margin:6px 0}
-.toc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 28px;font-size:14px}
-.toc ul{margin:0;padding-left:18px}
-.toc>ul{padding-left:0;list-style:none}
-.toc li{margin:4px 0}
-.math-display{overflow-x:auto;overflow-y:hidden;margin:20px 0;text-align:center}
-.katex{font-size:1.05em}
-.foot{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px;border-top:1px solid var(--line)}
-</style>
-<style>.visits{margin-top:8px;font-size:13px;color:var(--muted)}.visits .sep{margin:0 8px;opacity:.5}</style>
+
+
+<link rel="stylesheet" href="../assets/article.css">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="../index.html">GOW 战队</a>
-  <a class="back" href="../index.html">← 返回主页</a>
-</header>
-<main class="wrap">
+
+<main>
+  <a class="back" href="../index.html">← 返回书架</a>
   <article class="doc">
     <h1 id="yolo">YOLO入门指南</h1>
-<div class="toc">
+<details><summary>目录</summary>
 <ul>
 <li><a href="#cuda-gpu">配置显卡驱动、CUDA （配置前提是你的电脑的英伟达的显卡，非英伟达或无GPU跳过）</a></li>
 <li><a href="#anaconda">安装 Anaconda 与创建虚拟环境</a><ul>
@@ -69,7 +35,7 @@ a:hover{text-decoration:underline}
 </li>
 <li><a href="#_7">评估训练结果、推理与导出</a></li>
 </ul>
-</div>
+</details>
 <h1 id="_1">简介</h1>
 <p><strong>YOLO（You Only Look Once）</strong> 是计算机视觉领域最具里程碑意义的单阶段（One-Stage）实时目标检测算法家族。由 Joseph Redmon 等人于 2015 年首次提出，其核心颠覆性在于：<strong>将目标检测任务重构为单一的端到端回归问题</strong>，仅需对输入图像进行一次前向传播（Forward Pass），即可同时预测出图像中所有目标的边界坐标及其所属类别概率。</p>
 <p>这个东西的功能说点能听懂的，就是先训出一个对照组，然后去到一个陌生的地方按图索骥，就像是教一个小朋友去买菜，给他一根菜叶一样。</p>
@@ -267,17 +233,7 @@ model.predict(
 <p>如果你最后用模型测试也能出来这样的图片，那么恭喜你，学会了训练YOLO的所有步骤，请开始你的视觉之路。</p>
   </article>
 </main>
-<footer class="foot">山西农大 GOW 战队 · 知识文档<div class="visits" data-key="yolo">本站访问 <span id="pv-site">–</span> 次 · 本页阅读 <span id="pv-page">–</span> 次</div>
-</footer>
-<script>
-(function(){
-  var box=document.querySelector('.visits'); if(!box) return;
-  var ns='yyyholic-gow/', key=box.getAttribute('data-key'), base='https://abacus.jasoncameron.dev/hit/'+ns;
-  function set(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
-  function hit(k,id){ fetch(base+k,{mode:'cors'}).then(function(r){return r.json()})
-      .then(function(d){ set(id,d.value); }).catch(function(){ set(id,'暂无'); }); }
-  hit('site','pv-site'); if(key) hit(key,'pv-page');
-})();
-</script>
+
+
 </body>
 </html>

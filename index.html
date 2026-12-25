@@ -1,128 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GOW 战队 · 知识文档</title>
-<style>
-:root{--bg:#fff;--fg:#1d2129;--muted:#6b7280;--line:#e5e7eb;--card:#f7f8fa;--accent:#2f6fed}
-@media (prefers-color-scheme:dark){:root{--bg:#16181d;--fg:#e6e8eb;--muted:#9aa2ad;--line:#2a2e36;--card:#1e2229;--accent:#6a9bff}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7}
-a{color:var(--accent);text-decoration:none}
-.wrap{max-width:960px;margin:0 auto;padding:64px 24px 80px}
-h1{font-size:34px;margin:0 0 10px;letter-spacing:1px}
-.sub{color:var(--muted);margin:0 0 48px;font-size:15px}
-.grp{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;margin:0 0 16px;color:var(--fg)}
-.grp span.bar{width:4px;height:18px;border-radius:2px;background:var(--accent)}
-.grp span.line{flex:1;height:1px;background:var(--line)}
-section.group{margin-bottom:40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.card{display:flex;flex-direction:column;gap:6px;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--fg);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
-.card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 6px 20px rgba(0,0,0,.06);text-decoration:none}
-.card.off{opacity:.55;cursor:default}
-.card.off:hover{transform:none;border-color:var(--line);box-shadow:none}
-.ico{font-size:26px}
-.t{font-size:18px;font-weight:700}
-.d{font-size:14px;color:var(--muted);flex:1}
-.go{font-size:13px;color:var(--accent);margin-top:6px}
-.foot{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px;border-top:1px solid var(--line);margin-top:48px}
-</style>
-<style>.visits{margin-top:8px;font-size:13px;color:var(--muted)}.visits .sep{margin:0 8px;opacity:.5}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>山西农业大学嵌入式实验室开源</title>
+  <link rel="stylesheet" href="assets/shelf.css">
 </head>
 <body>
-<main class="wrap">
-  <h1>GOW 战队知识库</h1>
-  <p class="sub">山西农大 GOW 战队开源项目 · 学习文档与算法笔记</p>
-
-  <section class="group">
-    <h2 class="grp"><span class="bar"></span>嵌入式基础<span class="line"></span></h2>
-    <div class="grid">
-      <a class="card" href="docs/cpp.html">
-        <span class="ico">🐍</span>
-        <span class="t">C++重点</span>
-        <span class="d">高级语言的学习路径与工程实践中的 C++ 核心知识</span>
-        <span class="go">阅读 →</span>
-      </a>
-      <a class="card" href="docs/linux.html">
-        <span class="ico">🐧</span>
-        <span class="t">Linux扫盲</span>
-        <span class="d">快速上手 Linux 的常见工具与排查思路</span>
-        <span class="go">阅读 →</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="group">
-    <h2 class="grp"><span class="bar"></span>电控<span class="line"></span></h2>
-    <div class="grid">
-      <a class="card" href="docs/ec.html">
-        <span class="ico">⚡</span>
-        <span class="t">电控组青春修炼手册</span>
-        <span class="d">STM32 最小系统、GPIO 与中断、时钟、UART/I2C/SPI、DMA 与定时器</span>
-        <span class="go">阅读 →</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="group">
-    <h2 class="grp"><span class="bar"></span>视觉<span class="line"></span></h2>
-    <div class="grid">
-      <a class="card" href="docs/yolo.html">
-        <span class="ico">👁️</span>
-        <span class="t">YOLO入门指南</span>
-        <span class="d">从环境配置、数据标注到训练、推理与导出的完整流程</span>
-        <span class="go">阅读 →</span>
-      </a>
-      <div class="card off">
-        <span class="ico">📷</span>
-        <span class="t">OpenCV</span>
-        <span class="d">敬请期待</span>
+<main>
+  <h1>山西农业大学嵌入式实验室开源</h1>
+  <nav aria-label="文章书架">
+    <section>
+      <h2>嵌入式基础</h2>
+      <div class="books">
+        <a href="docs/cpp.html">C++重点</a>
+        <a href="docs/linux.html">Linux扫盲</a>
       </div>
-    </div>
-  </section>
-
-  <section class="group">
-    <h2 class="grp"><span class="bar"></span>运控<span class="line"></span></h2>
-    <div class="grid">
-      <a class="card" href="docs/dog.html">
-        <span class="ico">🐕</span>
-        <span class="t">机器狗算法扫盲</span>
-        <span class="d">机器狗算法入门与比赛实践要点</span>
-        <span class="go">阅读 →</span>
-      </a>
-      <a class="card" href="docs/rl.html">
-        <span class="ico">📐</span>
-        <span class="t">强化学习数学基础</span>
-        <span class="d">从零开始的强化学习数学基础</span>
-        <span class="go">阅读 →</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="group">
-    <h2 class="grp"><span class="bar"></span>硬件<span class="line"></span></h2>
-    <div class="grid">
-      <a class="card" href="docs/hw.html">
-        <span class="ico">🔧</span>
-        <span class="t">硬件的学习笔记</span>
-        <span class="d">从电阻、电容、电感、二极管到三极管、MOS 管与运放：原理、选型与常用电路</span>
-        <span class="go">阅读 →</span>
-      </a>
-    </div>
-  </section>
+    </section>
+    <section>
+      <h2>硬件</h2>
+      <div class="books">
+        <a href="docs/hw.html">硬件的学习笔记</a>
+      </div>
+    </section>
+    <section>
+      <h2>电控</h2>
+      <div class="books">
+        <a href="docs/ec.html">嵌入式实验室 | 电控组青春修炼手册</a>
+      </div>
+    </section>
+    <section>
+      <h2>视觉</h2>
+      <div class="books">
+        <a href="docs/yolo.html">YOLO入门指南</a>
+      </div>
+    </section>
+    <section>
+      <h2>运控</h2>
+      <div class="books">
+        <a href="docs/dog.html">机器狗算法扫盲</a>
+        <a href="docs/rl.html">强化学习数学基础</a>
+      </div>
+    </section>
+  </nav>
 </main>
-<footer class="foot">山西农大 GOW 战队 · 开源知识文档<div class="visits" data-key="home">本站访问 <span id="pv-site">–</span> 次 · 本页阅读 <span id="pv-page">–</span> 次</div>
-</footer>
-<script>
-(function(){
-  var box=document.querySelector('.visits'); if(!box) return;
-  var ns='yyyholic-gow/', key=box.getAttribute('data-key'), base='https://abacus.jasoncameron.dev/hit/'+ns;
-  function set(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
-  function hit(k,id){ fetch(base+k,{mode:'cors'}).then(function(r){return r.json()})
-      .then(function(d){ set(id,d.value); }).catch(function(){ set(id,'暂无'); }); }
-  hit('site','pv-site'); if(key) hit(key,'pv-page');
-})();
-</script>
 </body>
 </html>

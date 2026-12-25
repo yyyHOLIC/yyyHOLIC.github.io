@@ -8,51 +8,17 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
-<style>
-:root{--bg:#fff;--fg:#1d2129;--muted:#6b7280;--line:#e5e7eb;--card:#f7f8fa;--accent:#2f6fed}
-@media (prefers-color-scheme:dark){:root{--bg:#16181d;--fg:#e6e8eb;--muted:#9aa2ad;--line:#2a2e36;--card:#1e2229;--accent:#6a9bff}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.topbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-.brand{font-weight:700;color:var(--fg);letter-spacing:.5px}
-.back{font-size:14px;color:var(--muted)}
-.wrap{max-width:880px;margin:0 auto;padding:32px 24px 80px}
-.doc h1{font-size:28px;margin:8px 0 24px;line-height:1.35}
-.doc h2{font-size:22px;margin:40px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.doc h3{font-size:18px;margin:28px 0 10px}
-.doc p{margin:14px 0}
-.doc img{max-width:100%;height:auto;border-radius:8px;display:block;margin:18px auto;border:1px solid var(--line)}
-.doc blockquote{margin:18px 0;padding:12px 16px;background:var(--card);border-left:3px solid var(--accent);border-radius:6px;color:var(--fg)}
-.doc blockquote p{margin:6px 0}
-.doc code{background:var(--card);padding:2px 6px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
-.doc pre{background:var(--card);padding:16px;border-radius:8px;overflow:auto;border:1px solid var(--line)}
-.doc pre code{background:none;padding:0;font-size:.9em}
-.doc table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14px;display:block;overflow-x:auto}
-.doc th,.doc td{border:1px solid var(--line);padding:8px 12px;text-align:left}
-.doc th{background:var(--card);font-weight:600;white-space:nowrap}
-.doc ul,.doc ol{padding-left:24px}
-.doc li{margin:6px 0}
-.toc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 28px;font-size:14px}
-.toc ul{margin:0;padding-left:18px}
-.toc>ul{padding-left:0;list-style:none}
-.toc li{margin:4px 0}
-.math-display{overflow-x:auto;overflow-y:hidden;margin:20px 0;text-align:center}
-.katex{font-size:1.05em}
-.foot{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px;border-top:1px solid var(--line)}
-</style>
-<style>.visits{margin-top:8px;font-size:13px;color:var(--muted)}.visits .sep{margin:0 8px;opacity:.5}</style>
+
+
+<link rel="stylesheet" href="../assets/article.css">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="../index.html">GOW 战队</a>
-  <a class="back" href="../index.html">← 返回主页</a>
-</header>
-<main class="wrap">
+
+<main>
+  <a class="back" href="../index.html">← 返回书架</a>
   <article class="doc">
     <h1 id="hw">硬件的学习笔记</h1>
-<div class="toc">
+<details><summary>目录</summary>
 <ul>
 <li><a href="#intro">写在前面</a></li>
 <li><a href="#s9">电阻</a></li>
@@ -63,7 +29,7 @@ a:hover{text-decoration:underline}
 <li><a href="#s510">MOS 管</a></li>
 <li><a href="#s583">运算放大器</a></li>
 </ul>
-</div>
+</details>
 <h2 id="intro">写在前面</h2>
 <p>首先我们实验室目前所面临的情况是</p>
 <p>绝大数人属于软件工程专业，极少数人是属于电子信息专业的学生，所以，我们并没有系统的学习过电路分析，数字电路，模拟电路，电力电子技术等等专业课，但是在画过一些pcb或者说是看过一些原理图的你们就会发现，原理图上的电路图和在初高中学过的不同，他似乎并没有构成回路，也有很多不熟悉的符号和元器件，这使得我们的理解变得非常困难，就会有一些人选择从头开始去看这些书籍或者相关的教学视频，希望通过自己的努力去弥补上自己专业的这份空缺，但是从我的经验来看，我会在这里就提出我在大二踩了无数坑后的想法：</p>
@@ -523,18 +489,7 @@ a:hover{text-decoration:underline}
 <p>但是这部分建议看b站爱上半导体所讲的施密特触发器的原理，这里是为了快速知道各种原理，所以不多赘述</p>
   </article>
 </main>
-<footer class="foot">山西农大 GOW 战队 · 知识文档
-<div class="visits" data-key="hardware">本站访问 <span id="pv-site">–</span> 次 · 本页阅读 <span id="pv-page">–</span> 次</div>
-</footer>
-<script>
-(function(){
-  var box=document.querySelector('.visits'); if(!box) return;
-  var ns='yyyholic-gow/', key=box.getAttribute('data-key'), base='https://abacus.jasoncameron.dev/hit/'+ns;
-  function set(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
-  function hit(k,id){ fetch(base+k,{mode:'cors'}).then(function(r){return r.json()})
-      .then(function(d){ set(id,d.value); }).catch(function(){ set(id,'暂无'); }); }
-  hit('site','pv-site'); if(key) hit(key,'pv-page');
-})();
-</script>
+
+
 </body>
 </html>

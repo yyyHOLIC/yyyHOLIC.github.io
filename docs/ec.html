@@ -4,50 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>电控组青春修炼手册 · GOW 战队</title>
-<style>
-:root{--bg:#fff;--fg:#1d2129;--muted:#6b7280;--line:#e5e7eb;--card:#f7f8fa;--accent:#2f6fed}
-@media (prefers-color-scheme:dark){:root{--bg:#16181d;--fg:#e6e8eb;--muted:#9aa2ad;--line:#2a2e36;--card:#1e2229;--accent:#6a9bff}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.topbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-.brand{font-weight:700;color:var(--fg);letter-spacing:.5px}
-.back{font-size:14px;color:var(--muted)}
-.wrap{max-width:880px;margin:0 auto;padding:32px 24px 80px}
-.doc h1{font-size:28px;margin:8px 0 24px;line-height:1.35}
-.doc h2{font-size:22px;margin:40px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.doc h3{font-size:18px;margin:28px 0 10px}
-.doc h4{font-size:16px;margin:22px 0 8px}
-.doc p{margin:14px 0}
-.doc img{max-width:100%;height:auto;border-radius:8px;display:block;margin:18px auto;border:1px solid var(--line)}
-.doc blockquote{margin:18px 0;padding:12px 16px;background:var(--card);border-left:3px solid var(--accent);border-radius:6px;color:var(--fg)}
-.doc blockquote p{margin:6px 0}
-.doc code{background:var(--card);padding:2px 6px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
-.doc pre{background:var(--card);padding:16px;border-radius:8px;overflow:auto;border:1px solid var(--line)}
-.doc pre code{background:none;padding:0;font-size:.9em}
-.doc table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14px;display:block;overflow-x:auto}
-.doc th,.doc td{border:1px solid var(--line);padding:8px 12px;text-align:left}
-.doc th{background:var(--card);font-weight:600;white-space:nowrap}
-.doc ul,.doc ol{padding-left:24px}
-.doc li{margin:6px 0}
-.toc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 28px;font-size:14px}
-.toc ul{margin:0;padding-left:18px}
-.toc>ul{padding-left:0;list-style:none}
-.toc li{margin:4px 0}
-.foot{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px;border-top:1px solid var(--line)}
-</style>
-<style>.visits{margin-top:8px;font-size:13px;color:var(--muted)}.visits .sep{margin:0 8px;opacity:.5}</style>
+
+
+<link rel="stylesheet" href="../assets/article.css">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="../index.html">GOW 战队</a>
-  <a class="back" href="../index.html">← 返回主页</a>
-</header>
-<main class="wrap">
+
+<main>
+  <a class="back" href="../index.html">← 返回书架</a>
   <article class="doc">
     <h1 id="ec">嵌入式实验室 | 电控组青春修炼手册</h1>
-<div class="toc">
+<details><summary>目录</summary>
 <ul>
 <li><a href="#intro">写在前面</a></li>
 <li><a href="#c1">一. 认识 STM32 与最小系统板</a></li>
@@ -61,7 +28,7 @@ a:hover{text-decoration:underline}
 <li><a href="#c10">十. Flash、RTC 与 IWDG</a></li>
 <li><a href="#end">写在最后</a></li>
 </ul>
-</div>
+</details>
 
 <h2 id="intro">写在前面</h2>
 <p>电控组最大的特点，是软硬件紧密结合、<strong>理论与现场强相关</strong>。我们写的每一行代码，最终都要在真实的主控、传感器、执行器和设备上接受检验。电控系统容错率低，一个接线错误、一个参数遗漏、一个时序问题，都可能导致设备不动作甚至损坏器件。所以，电控组不能只停留在“看懂”，实操不是理论教学的附属环节，而是电控能力形成的主战场。希望大家能认识到电控组的<strong>特点</strong>与<strong>挑战</strong>及需要养成的<strong>基本思维</strong>。</p>
@@ -358,18 +325,7 @@ a:hover{text-decoration:underline}
 <blockquote><p><strong><em>当你未来翻手册、查文献、焦头烂额地解决一个大家从来没有遇到的 BUG 的时候，想放弃的时候，不要忘了最开始点亮呼吸灯的喜悦。</em></strong></p></blockquote>
   </article>
 </main>
-<footer class="foot">山西农大 GOW 战队 · 知识文档
-<div class="visits" data-key="ec">本站访问 <span id="pv-site">–</span> 次 · 本页阅读 <span id="pv-page">–</span> 次</div>
-</footer>
-<script>
-(function(){
-  var box=document.querySelector('.visits'); if(!box) return;
-  var ns='yyyholic-gow/', key=box.getAttribute('data-key'), base='https://abacus.jasoncameron.dev/hit/'+ns;
-  function set(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
-  function hit(k,id){ fetch(base+k,{mode:'cors'}).then(function(r){return r.json()})
-      .then(function(d){ set(id,d.value); }).catch(function(){ set(id,'暂无'); }); }
-  hit('site','pv-site'); if(key) hit(key,'pv-page');
-})();
-</script>
+
+
 </body>
 </html>
