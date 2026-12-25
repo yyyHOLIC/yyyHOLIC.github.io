@@ -1,22 +1,27 @@
-// Keep the low-resolution painting visible until a complete image is available.
 (() => {
-  const file = 'Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg'
-  const base = '/wikipedia/commons/thumb/e/ea/' + file + '/'
-  const urls = [
-    'assets/starry-night.jpg',
-    'https://upload.wikimedia.org' + base + '1920px-' + file,
-    'https://thumb.wikimedia.org' + base + '1280px-' + file,
-  ]
+  // Old bookmarks previously opened a separate hardware panel.
+  if (location.hash === '#hardware') {
+    location.replace('docs/hw.html')
+    return
+  }
+
+  // Use the bundled painting immediately, and switch only once the 4K file is ready.
+  const name = 'Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg'
+  const path = '/wikipedia/commons/thumb/e/ea/' + name + '/3840px-' + name
   const image = new Image()
   image.referrerPolicy = 'no-referrer'
   image.fetchPriority = 'high'
+  const urls = [
+    'assets/starry-4k.jpg',
+    'https://upload.wikimedia.org' + path,
+    'https://thumb.wikimedia.org' + path,
+  ]
   function next() {
     if (urls.length) image.src = urls.shift()
   }
   image.onerror = next
   image.onload = () => {
-    const ratio = image.naturalHeight / image.naturalWidth
-    if (image.naturalWidth < 1200 || ratio < .785 || ratio > .8) return next()
+    if (image.naturalWidth !== 3840 || image.naturalHeight !== 3041) return next()
     document.documentElement.style.setProperty('--painting', 'url("' + image.src + '")')
   }
   next()

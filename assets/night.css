@@ -6,7 +6,7 @@
 :root {
   --night: #071938;
   --gold: #ffdc77;
-  --painting: url("starry-preview.png");
+  --painting: url("starry-night.jpg");
   --height: 100vh;
   --height: 100svh;
   color: #fff5d7;
@@ -22,15 +22,7 @@ a:focus-visible { outline: 2px solid #ffed94; outline-offset: 6px }
 /* The star coordinates and painting share the same plane. */
 #sky {
   overflow: hidden;
-  background: var(--painting) center / cover no-repeat;
-}
-#sky::before {
-  content: "";
-  position: absolute;
-  inset: -4%;
-  background: inherit;
-  filter: blur(30px) brightness(.48);
-  z-index: -1;
+  background: linear-gradient(180deg, #122f63, #09244e 43%, #061837);
 }
 #sky nav {
   position: absolute;
@@ -117,6 +109,13 @@ h1 {
   padding: 100px 7vw 68px;
   background: linear-gradient(110deg, #05173ce3 0%, #082653dc 45%, #061737ed 100%),
               var(--painting) center / cover no-repeat;
+}
+.pending {
+  margin: auto;
+  color: var(--gold);
+  font-size: clamp(30px, 5.5vw, 74px);
+  letter-spacing: .24em;
+  text-indent: .24em;
 }
 .return {
   position: absolute;
@@ -221,7 +220,6 @@ h2 {
     height: min(118vw, 89svh);
     mask-image: linear-gradient(transparent, black 9% 84%, transparent);
   }
-  #sky::before { filter: blur(22px) brightness(.56) }
   .star { --size: clamp(65px, 15vw, 98px) }
   .algorithm { --size: clamp(84px, 19vw, 132px) }
 }

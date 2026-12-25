@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071938">
   <title>山西农业大学嵌入式实验室开源</title>
+  <link rel="preload" as="image" href="assets/starry-night.jpg" fetchpriority="high">
   <link rel="preload" href="assets/night.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/night.css">
-  <script defer src="assets/art.js"></script>
+  <link rel="stylesheet" href="assets/night.css?v=4">
+  <script defer src="assets/art.js?v=4"></script>
 </head>
 <body>
 <main>
@@ -26,35 +27,9 @@
       </ul>
     </div>
   </section>
-  <section id="mechanics" class="branch" aria-labelledby="mechanics-name" tabindex="-1">
+  <section id="mechanics" class="branch" aria-label="机械" tabindex="-1">
     <a class="return" href="#sky">← 返回星空</a>
-    <div class="map">
-      <h2 id="mechanics-name">机械</h2>
-      <ul>
-        <li><a href="docs/dog.html#00"><small>关节结构</small>
-          <span>关节电机</span></a></li>
-        <li><a href="docs/dog.html#02"><small>机械传动</small>
-          <span>减速器</span></a></li>
-        <li><a href="docs/dog.html#10"><small>机器人运动学</small>
-          <span>运动学正逆解</span></a></li>
-        <li class="more">未完待续</li>
-      </ul>
-    </div>
-  </section>
-  <section id="hardware" class="branch" aria-labelledby="hardware-name" tabindex="-1">
-    <a class="return" href="#sky">← 返回星空</a>
-    <div class="map">
-      <h2 id="hardware-name">硬件</h2>
-      <ul>
-        <li><a href="docs/hw.html"><small>电子元器件</small>
-          <span>硬件的学习笔记</span></a></li>
-        <li><a href="docs/hw.html#s510"><small>功率器件</small>
-          <span>MOS 管</span></a></li>
-        <li><a href="docs/hw.html#s583"><small>模拟电路</small>
-          <span>运算放大器</span></a></li>
-        <li class="more">未完待续</li>
-      </ul>
-    </div>
+    <p class="pending">未完待续</p>
   </section>
   <section id="algorithm" class="branch" aria-labelledby="algorithm-name" tabindex="-1">
     <a class="return" href="#sky">← 返回星空</a>
@@ -76,7 +51,7 @@
     <nav aria-label="选择星空中的分组">
       <a href="#control" class="star control"><span>电控</span></a>
       <a href="#mechanics" class="star mechanics"><span>机械</span></a>
-      <a href="#hardware" class="star hardware"><span>硬件</span></a>
+      <a href="docs/hw.html" class="star hardware"><span>硬件</span></a>
       <a href="#algorithm" class="star algorithm"><span>算法</span></a>
     </nav>
   </div>
