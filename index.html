@@ -7,8 +7,8 @@
   <title>山西农业大学嵌入式实验室开源</title>
   <link rel="preload" as="image" href="assets/starry-night.jpg" fetchpriority="high">
   <link rel="preload" href="assets/night.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/night.css?v=4">
-  <script defer src="assets/art.js?v=4"></script>
+  <link rel="stylesheet" href="assets/night.css?v=5">
+  <script defer src="assets/art.js?v=5"></script>
 </head>
 <body>
 <main>
@@ -27,9 +27,27 @@
       </ul>
     </div>
   </section>
-  <section id="mechanics" class="branch" aria-label="机械" tabindex="-1">
+  <section id="mechanics" class="branch" aria-labelledby="mechanics-name" tabindex="-1">
     <a class="return" href="#sky">← 返回星空</a>
-    <p class="pending">未完待续</p>
+    <div class="map">
+      <h2 id="mechanics-name">机械</h2>
+      <ul>
+        <li class="guide" aria-hidden="true"></li>
+        <li class="guide" aria-hidden="true"></li>
+        <li class="more">未完待续</li>
+      </ul>
+    </div>
+  </section>
+  <section id="hardware" class="branch" aria-labelledby="hardware-name" tabindex="-1">
+    <a class="return" href="#sky">← 返回星空</a>
+    <div class="map">
+      <h2 id="hardware-name">硬件</h2>
+      <ul>
+        <li class="guide" aria-hidden="true"></li>
+        <li class="guide" aria-hidden="true"></li>
+        <li class="more">未完待续</li>
+      </ul>
+    </div>
   </section>
   <section id="algorithm" class="branch" aria-labelledby="algorithm-name" tabindex="-1">
     <a class="return" href="#sky">← 返回星空</a>
@@ -51,7 +69,7 @@
     <nav aria-label="选择星空中的分组">
       <a href="#control" class="star control"><span>电控</span></a>
       <a href="#mechanics" class="star mechanics"><span>机械</span></a>
-      <a href="docs/hw.html" class="star hardware"><span>硬件</span></a>
+      <a href="#hardware" class="star hardware"><span>硬件</span></a>
       <a href="#algorithm" class="star algorithm"><span>算法</span></a>
     </nav>
   </div>

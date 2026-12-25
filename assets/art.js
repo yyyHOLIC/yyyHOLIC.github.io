@@ -1,10 +1,4 @@
 (() => {
-  // Old bookmarks previously opened a separate hardware panel.
-  if (location.hash === '#hardware') {
-    location.replace('docs/hw.html')
-    return
-  }
-
   // Use the bundled painting immediately, and switch only once the 4K file is ready.
   const name = 'Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg'
   const path = '/wikipedia/commons/thumb/e/ea/' + name + '/3840px-' + name

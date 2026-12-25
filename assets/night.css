@@ -110,13 +110,6 @@ h1 {
   background: linear-gradient(110deg, #05173ce3 0%, #082653dc 45%, #061737ed 100%),
               var(--painting) center / cover no-repeat;
 }
-.pending {
-  margin: auto;
-  color: var(--gold);
-  font-size: clamp(30px, 5.5vw, 74px);
-  letter-spacing: .24em;
-  text-indent: .24em;
-}
 .return {
   position: absolute;
   top: clamp(24px, 6vh, 66px);
@@ -202,6 +195,7 @@ h2 {
 }
 .return:hover, .map li a:hover { color: var(--gold) }
 .map li a:hover span::after { transform: translate(3px,-3px) }
+.map li.guide { min-height: clamp(48px, 8vh, 80px) }
 .map li.more {
   min-height: 0;
   color: #ffebaa;
@@ -234,7 +228,8 @@ h2 {
   .map li { min-height: 108px; padding-left: 25px }
   .map small { font-size: 14px }
   .map li a { font-size: clamp(18px, 5vw, 24px) }
-  .map li.more { font-size: 16px }
+  .map li.guide { min-height: clamp(48px, 8vh, 80px) }
+.map li.more { font-size: 16px }
 }
 @media (max-height: 490px) and (orientation: landscape) {
   .star { --size: 62px }
